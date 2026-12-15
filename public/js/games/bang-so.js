@@ -15,7 +15,7 @@ export default {
   name: 'Bấm số',
   icon: '🔢',
   cat: 'phan-xa',
-  limits: [150, 160, 165, 170, 180],
+  limits: [150, 160, 165, 170, 189], // 15/12/2026: ải khó giảm khoảng 5%: ải 5 thêm 5% thời gian
   rules: (lv) => 'Bấm lần lượt 1, 2, 3… tới số cuối cùng.' + (P[lv - 1].reshuffle ? ` Cứ ${P[lv - 1].reshuffle} số là bàn xáo lại.` : ''),
   goal: (lv) => `xong ${P[lv - 1].boards} bàn`,
 

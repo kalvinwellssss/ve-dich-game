@@ -2,12 +2,13 @@
 import { h } from '../core/dom.js';
 import { emo, ANIMALS, FOODS, PLANTS, SPORTS, FACES, LOOKALIKE } from '../core/emoji.js';
 
+// 15/12/2026: ải khó giảm khoảng 5% (ải 5: 38 → 36 câu)
 const P = [
   { goal: 22, ms: 4000, pool: () => ANIMALS, n: 14 },
   { goal: 26, ms: 3600, pool: () => FOODS, n: 18 },
   { goal: 30, ms: 3200, pool: () => [...PLANTS, ...SPORTS], n: 22 },
   { goal: 34, ms: 2900, pool: () => LOOKALIKE.mid.flat(), n: 26 },
-  { goal: 38, ms: 2600, pool: () => FACES, n: 30 },
+  { goal: 36, ms: 2600, pool: () => FACES, n: 30 },
 ];
 
 export default {

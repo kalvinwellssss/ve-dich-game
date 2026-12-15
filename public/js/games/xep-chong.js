@@ -2,12 +2,13 @@
 import { h } from '../core/dom.js';
 import { makeCanvas, roundRect } from '../core/canvas.js';
 
+// 15/12/2026: ải khó giảm khoảng 5% (ải 4: 27 → 26 tầng, ải 5: 30 → 28 tầng)
 const P = [
   { goal: 15, speed: 0.42, base: 0.5, miss: 2 },
   { goal: 20, speed: 0.55, base: 0.46, miss: 2 },
   { goal: 24, speed: 0.68, base: 0.42, miss: 3, alt: true },
-  { goal: 27, speed: 0.78, base: 0.4, miss: 3, alt: true, accel: true },
-  { goal: 30, speed: 0.9, base: 0.36, miss: 3, alt: true, accel: true, vary: true },
+  { goal: 26, speed: 0.78, base: 0.4, miss: 3, alt: true, accel: true },
+  { goal: 28, speed: 0.9, base: 0.36, miss: 3, alt: true, accel: true, vary: true },
 ];
 const PERFECT = 0.012;
 const VISIBLE = 12;

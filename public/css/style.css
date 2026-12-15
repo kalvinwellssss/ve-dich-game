@@ -35,9 +35,43 @@
 * {
   box-sizing: border-box;
 }
+/* Không zoom trên điện thoại / iPad (máy tính không ảnh hưởng vì touch-action chỉ áp cho ngón tay):
+   trang thường chỉ cho cuộn dọc, màn chơi không cuộn không zoom (body[data-screen='play']).
+   Phần JS đi kèm nằm ở js/core/no-zoom.js */
 html {
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+}
+/* Lỡ bị phóng to (vd. máy bật "Luôn cho phép thu phóng"): mở lại 2 ngón để người chơi thu nhỏ */
+html.zoomed,
+html.zoomed * {
+  touch-action: manipulation !important;
+}
+.zoom-hint {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 300;
+  transform-origin: 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 10px 16px;
+  border: var(--bw) solid var(--ink);
+  border-radius: 14px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: var(--sh);
+  pointer-events: none;
+}
+.zoom-hint .emo {
+  width: 22px;
+  height: 22px;
 }
 body {
   margin: 0;

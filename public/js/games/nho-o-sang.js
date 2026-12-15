@@ -5,8 +5,9 @@ const P = [
   { n: 4, from: 3, to: 6, goal: 8, show: 1300 },
   { n: 5, from: 4, to: 8, goal: 9, show: 1500 },
   { n: 5, from: 5, to: 10, goal: 10, show: 1600 },
-  { n: 6, from: 6, to: 11, goal: 10, show: 1700, rotate: true },
-  { n: 6, from: 7, to: 13, goal: 12, show: 1700, rotate: true, mirror: true },
+  // ải 4–5 đã giảm độ khó (15/12/2026): bớt 1 bàn, bàn khó nhất bớt 1 ô, chỉ xoay 1/4 vòng, không lật gương
+  { n: 6, from: 6, to: 10, goal: 9, show: 1700, rotate: true },
+  { n: 6, from: 7, to: 12, goal: 11, show: 1700, rotate: true },
 ];
 
 export default {
@@ -15,7 +16,7 @@ export default {
   icon: '💡',
   cat: 'tri-nho',
   limits: [150, 180, 210, 240, 270],
-  rules: (lv) => 'Nhớ các ô vừa sáng rồi bấm lại đúng các ô đó.' + (P[lv - 1].rotate ? ' Đèn tắt xong bàn sẽ xoay.' : ''),
+  rules: (lv) => 'Nhớ các ô vừa sáng rồi bấm lại đúng các ô đó.' + (P[lv - 1].rotate ? ' Đèn tắt xong bàn sẽ xoay 1/4 vòng.' : ''),
   goal: (lv) => `qua ${P[lv - 1].goal} bàn, nhầm 1 ô là đổi bàn khác`,
 
   mount(ctx) {
@@ -55,7 +56,7 @@ export default {
       hit = new Set();
       lit = new Set(ctx.rng.sample([...Array(N).keys()], count()));
       grid.style.transition = 'none';
-      grid.style.transform = 'rotate(0deg) scaleX(1)';
+      grid.style.transform = 'rotate(0deg)';
       cells.forEach((c, i) => {
         c.className = `os-cell${lit.has(i) ? ' lit' : ''}`;
       });
@@ -64,8 +65,8 @@ export default {
       ctx.after(p.show + lit.size * 90, () => {
         cells.forEach((c) => c.classList.remove('lit'));
         if (p.rotate) {
-          const flip = p.mirror && ctx.rng.chance(0.4) ? -1 : 1;
-          const tf = `rotate(${ctx.rng.pick([90, -90, 180])}deg) scaleX(${flip})`;
+          // chỉ xoay 1/4 vòng sang trái hoặc phải, không xoay ngược đầu, không lật gương
+          const tf = `rotate(${ctx.rng.pick([90, -90])}deg)`;
           ctx.after(200, () => {
             grid.style.transition = 'transform .6s cubic-bezier(.3,.7,.3,1)';
             grid.style.transform = tf;

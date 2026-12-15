@@ -75,7 +75,7 @@ export default {
   icon: '🧪',
   cat: 'logic',
   // cộng thêm vài giây cho hoạt cảnh rót
-  limits: [160, 215, 260, 300, 320],
+  limits: [160, 215, 260, 300, 336], // 15/12/2026: ải khó giảm khoảng 5%: ải 5 thêm 5% thời gian
   rules: (lv) =>
     `Bấm 1 ống rồi bấm ống khác để rót. Chỉ rót được lên cùng màu hoặc vào ống rỗng.${P[lv - 1].hidden ? ' Lớp dưới bị che, rót bớt mới thấy.' : ''}`,
   goal: (lv) => `mỗi ống chỉ còn 1 màu${P[lv - 1].boards > 1 ? `, ${P[lv - 1].boards} bàn` : ''}`,

@@ -7,6 +7,7 @@ import { emo, AVATARS } from './core/emoji.js';
 import { createCtx } from './core/game-ctx.js';
 import { confetti, fireworks } from './core/celebrate.js';
 import { startHomeBg, stopHomeBg } from './core/home-bg.js';
+import { installNoZoom, snapZoomBack } from './core/no-zoom.js';
 import { GAMES, CATS, gameById } from './games/registry.js';
 
 const REDUCED = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -109,6 +110,7 @@ function screen(name, ...kids) {
   pendingBoard = null;
   document.body.dataset.screen = name;
   window.scrollTo(0, 0);
+  if (name === 'play') snapZoomBack(); // lỡ đang phóng to thì thu về trước khi vào chơi
   return el;
 }
 
@@ -1082,8 +1084,8 @@ window.addEventListener('beforeunload', (e) => {
 window.addEventListener('pagehide', () => {
   if (room) api.leaveRoom(room.code);
 });
-// Chặn zoom bằng 2 ngón trên iPhone/iPad (Safari bỏ qua thẻ viewport)
-for (const type of ['gesturestart', 'gesturechange']) document.addEventListener(type, (e) => e.preventDefault());
+// Điện thoại, iPad: không zoom; lỡ bị phóng to thì vẫn thu nhỏ lại được (xem core/no-zoom.js)
+installNoZoom();
 
 function boot() {
   // Chế độ thử trên máy: ?thu (danh sách trò), ?thu=ten-tro (5 ải cùng 1 trò) hoặc ?thu=ten-tro&muc=3 (chỉ 1 ải)

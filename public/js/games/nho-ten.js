@@ -49,6 +49,18 @@ export default {
 
     const wrap = h('div', { class: 'g-wrap' });
     ctx.stage.replaceChildren(wrap);
+    // thẻ học tên nhỏ dần tới khi cả màn vừa khung (điện thoại thấp có 7–8 thẻ)
+    const fitStudy = () => {
+      if (!wrap.querySelector('.nt-study')) return;
+      const room = ctx.size().h;
+      for (const s of [58, 50, 44, 38, 32]) {
+        wrap.style.setProperty('--nt-emo', `${s}px`);
+        const kids = [...wrap.children];
+        const need = kids.reduce((t, k) => t + k.offsetHeight, 0) + 12 * (kids.length - 1);
+        if (need <= room) break;
+      }
+    };
+    ctx.onResize(fitStudy);
 
     const study = (list, after) => {
       locked = true;
@@ -56,6 +68,7 @@ export default {
       const cards = list.map((c) => h('div', { class: 'nt-card panel' }, emo(c.ch), h('span', null, c.name)));
       const go = h('button', { class: 'btn', type: 'button' }, 'Nhớ rồi');
       wrap.replaceChildren(h('p', { class: 'g-hint' }, 'Nhớ tên đi, còn ', left, ' giây'), h('div', { class: 'nt-study' }, cards), go);
+      fitStudy();
       let t = p.study;
       const id = ctx.every(1000, () => {
         t--;

@@ -18,7 +18,7 @@ export default {
   name: 'Lật thẻ',
   icon: '🃏',
   cat: 'tri-nho',
-  limits: [200, 240, 270, 270, 300],
+  limits: [200, 240, 270, 270, 315], // 15/12/2026: ải khó giảm khoảng 5%: ải 5 thêm 5% thời gian
   rules: (lv) => `Lật 2 thẻ mỗi lượt. Giống nhau thì giữ, khác thì úp lại.${lv >= 4 ? ' Hình ở ải này na ná nhau lắm.' : ''}`,
   goal: (lv) => {
     const p = P[lv - 1];

@@ -15,7 +15,7 @@ export default {
   name: 'Trượt số',
   icon: '🔲',
   cat: 'logic',
-  limits: [150, 210, 260, 300, 270],
+  limits: [150, 210, 260, 315, 284], // 15/12/2026: ải khó giảm khoảng 5%: ải 4–5 thêm 5% thời gian
   rules: 'Bấm ô cùng hàng hoặc cột với chỗ trống để trượt, xếp lại số theo thứ tự 1, 2, 3…',
   goal: (lv) => {
     const s = P[lv - 1].sizes;

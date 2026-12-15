@@ -2,12 +2,13 @@
 import { h } from '../core/dom.js';
 import { emo, LOOKALIKE } from '../core/emoji.js';
 
+// 15/12/2026: ải khó giảm khoảng 5% (ải 4: 24 → 23 câu, ải 5: 26 → 25 câu)
 const P = [
   { cols: 1, rows: 1, goal: 18, ms: 4000, tier: 'easy', minus: 1 },
   { cols: 2, rows: 2, goal: 20, ms: 3800, tier: 'easy', minus: 1 },
   { cols: 3, rows: 3, goal: 22, ms: 3600, tier: 'mid', minus: 1 },
-  { cols: 4, rows: 3, goal: 24, ms: 3400, tier: 'mid', minus: 2 },
-  { cols: 4, rows: 4, goal: 26, ms: 3200, tier: 'hard', minus: 2 },
+  { cols: 4, rows: 3, goal: 23, ms: 3400, tier: 'mid', minus: 2 },
+  { cols: 4, rows: 4, goal: 25, ms: 3200, tier: 'hard', minus: 2 },
 ];
 
 export default {

@@ -86,7 +86,7 @@ public/                 trang web (không cần build)
   css/style.css         giao diện chung
   css/games.css         giao diện từng trò
   js/app.js             các màn hình: trang chủ, giới thiệu ải, chơi, nghỉ, kết quả, phòng
-  js/core/              đồ nghề dùng chung: âm thanh, emoji, số ngẫu nhiên theo seed, API…
+  js/core/              đồ nghề dùng chung: âm thanh, emoji, số ngẫu nhiên theo seed, API, chống zoom trên điện thoại (no-zoom.js)…
   js/games/             27 trò, mỗi trò 1 file + registry.js (danh sách trò)
   img/xep-hinh/         tranh cho trò Xếp hình
 functions/api/          API chạy trên Cloudflare (bảng vàng + phòng riêng)
@@ -99,7 +99,7 @@ dev-server.mjs          server chạy thử trên máy
 
 ## Chống gian lận cơ bản
 
-Server kiểm tra: tên hợp lệ, số ải 1–5, mỗi ải từ 3 giây đến 5 phút 30, tổng thời gian khớp, 5 mã trò hợp lệ không trùng, và mỗi địa chỉ IP chỉ gửi 1 kết quả mỗi 5 giây. Đây là mức cơ bản cho chơi giữa bạn bè, không chặn được người cố tình sửa code.
+Server kiểm tra: tên hợp lệ, số ải 1–5, mỗi ải từ 3 giây đến 6 phút, tổng thời gian khớp, 5 mã trò hợp lệ không trùng, và mỗi địa chỉ IP chỉ gửi 1 kết quả mỗi 5 giây. Đây là mức cơ bản cho chơi giữa bạn bè, không chặn được người cố tình sửa code.
 
 ## Giới hạn gói miễn phí của Cloudflare
 

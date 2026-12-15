@@ -6,7 +6,7 @@
 // POST /api/rooms/ABCD/progress    { pid, level, cleared, totalMs, state }
 // POST /api/rooms/ABCD/reset       { pid }                  -> chủ phòng mở ván mới
 // POST /api/rooms/ABCD/leave       { pid }
-import { json, fail, cleanName, cleanAvatar, readJson } from '../../../lib/server.js';
+import { json, fail, cleanName, cleanAvatar, readJson, LEVEL_MAX_MS } from '../../../lib/server.js';
 
 const MAX_PLAYERS = 10;
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // bỏ I, L, O, 0, 1 cho khỏi nhầm
@@ -192,7 +192,7 @@ export async function onRequest({ request, env, params }) {
       if (!player || player.state === 'left') return fail('Bạn không ở trong phòng này', 404);
       const level = Math.max(0, Math.min(5, Math.round(Number(body.level) || 0)));
       const cleared = Math.max(0, Math.min(5, Math.round(Number(body.cleared) || 0)));
-      const totalMs = Math.max(0, Math.min(5 * 330000, Math.round(Number(body.totalMs) || 0)));
+      const totalMs = Math.max(0, Math.min(5 * LEVEL_MAX_MS, Math.round(Number(body.totalMs) || 0)));
       const state = PROGRESS_STATES.includes(body.state) ? body.state : 'playing';
       await DB.prepare(
         'UPDATE room_players SET level = ?, cleared = ?, total_ms = ?, state = ?, seen_at = ? WHERE code = ? AND pid = ?'

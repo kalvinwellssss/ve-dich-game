@@ -19,7 +19,7 @@ export default {
   name: 'Nối emoji',
   icon: '🔗',
   cat: 'logic',
-  limits: [180, 240, 270, 300, 300],
+  limits: [180, 240, 270, 315, 315], // 15/12/2026: ải khó giảm khoảng 5%: ải 4–5 thêm 5% thời gian
   rules: (lv) =>
     'Bấm 2 emoji giống nhau để nối, đường nối gấp tối đa 2 lần.' +
     (lv === 1 ? '' : P[lv - 1].gravity === 'chaos' ? ' Nối xong các ô dồn về 1 hướng bất kỳ.' : ' Nối xong các ô dồn về 1 hướng.'),

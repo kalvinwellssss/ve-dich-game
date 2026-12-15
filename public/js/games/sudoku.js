@@ -97,7 +97,7 @@ export default {
   name: 'Sudoku',
   icon: '🔢',
   cat: 'logic',
-  limits: [150, 210, 250, 280, 300],
+  limits: [150, 210, 250, 294, 300], // 15/12/2026: ải khó giảm khoảng 5%: ải 4 thêm 5% thời gian
   rules: (lv) => `Điền số 1 tới ${P[lv - 1].n} sao cho mỗi hàng, mỗi cột và mỗi khối viền đậm không trùng số.`,
   goal: (lv) => `${P[lv - 1].boards} bàn ${P[lv - 1].n}×${P[lv - 1].n}`,
 

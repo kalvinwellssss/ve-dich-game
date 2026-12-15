@@ -147,12 +147,16 @@ function swapOut(stage) {
   const b = board(stage);
   if (!b?.animate) return;
   b.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: calm() ? 'none' : 'translateY(-8px) scale(0.96)' }], {
+    id: 'swap-out',
     duration: 180,
     easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
     fill: 'forwards',
   });
 }
 function swapIn(stage) {
+  // Mê cung, Một nét, Nối màu dùng lại khung cũ cho bàn sau: phải gỡ hiệu ứng mờ dần,
+  // nếu không khung giữ nguyên độ mờ 0 và bàn mới bị tàng hình
+  for (const el of stage.querySelectorAll('*')) for (const a of el.getAnimations?.() ?? []) if (a.id === 'swap-out') a.cancel();
   const b = board(stage);
   if (!b?.animate) return;
   b.animate([{ opacity: 0, transform: calm() ? 'none' : 'translateY(10px) scale(0.97)' }, { opacity: 1, transform: 'none' }], {

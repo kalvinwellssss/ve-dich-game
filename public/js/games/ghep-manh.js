@@ -106,6 +106,7 @@ export default {
       let finished = false;
       let cell = 40;
       let tcell = 24;
+      let tcellBase = 24;
 
       const board = h('div', { class: 'gm-board', style: { '--cols': W } });
       const bcells = Array.from({ length: N }, (_, i) => {
@@ -127,9 +128,8 @@ export default {
         const bw = portrait ? w - 20 : w * 0.56;
         const bh = portrait ? hh * 0.52 : hh - 20;
         cell = Math.floor(Math.min(bw / W, bh / H, 76));
-        tcell = Math.max(14, Math.floor(cell * (portrait ? 0.5 : 0.58)));
+        tcellBase = Math.max(14, Math.floor(cell * (portrait ? 0.5 : 0.58)));
         board.style.setProperty('--cell', `${cell}px`);
-        tray.style.setProperty('--tc', `${tcell}px`);
         if (portrait) {
           tray.style.width = `${w - 16}px`;
           tray.style.height = '';
@@ -137,6 +137,16 @@ export default {
         } else {
           tray.style.width = `${Math.max(140, w - W * cell - 44)}px`;
           tray.style.maxHeight = `${hh - 16}px`;
+        }
+        fitTray();
+      };
+      // mảnh trong khay nhỏ dần tới khi khay chứa hết (màn thấp như điện thoại có thanh Safari)
+      const fitTray = () => {
+        tcell = tcellBase;
+        tray.style.setProperty('--tc', `${tcell}px`);
+        while (tcell > 14 && tray.scrollHeight > tray.clientHeight + 1) {
+          tcell -= 2;
+          tray.style.setProperty('--tc', `${tcell}px`);
         }
       };
 
@@ -157,6 +167,7 @@ export default {
             return pc.el;
           })
         );
+        fitTray();
       };
       const drawBoard = () => {
         bcells.forEach((el, i) => {

@@ -1,12 +1,13 @@
 // Dừng đúng vùng: kim chạy qua lại, bấm dừng khi kim nằm trong vùng xanh.
 import { h } from '../core/dom.js';
 
+// 15/12/2026: ải khó giảm khoảng 5% (ải 5: 16 → 15 lần trúng)
 const P = [
   { goal: 10, zone: 0.18, speed: 0.55 },
   { goal: 12, zone: 0.14, speed: 0.75 },
   { goal: 14, zone: 0.11, speed: 0.95, move: true },
   { goal: 15, zone: 0.09, speed: 1.1, move: true, vary: true },
-  { goal: 16, zone: 0.075, speed: 1.3, move: true, vary: true, drift: 0.12 },
+  { goal: 15, zone: 0.075, speed: 1.3, move: true, vary: true, drift: 0.12 },
 ];
 
 export default {

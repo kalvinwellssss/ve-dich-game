@@ -6,12 +6,13 @@ const RED = '#ef4444';
 // Màu đánh lừa: ải càng khó càng gần màu xanh
 const DECOYS = [[], [], ['#f5c518'], ['#f5c518', '#2ec4b6'], ['#2ec4b6', '#7bd35a', '#f5c518']];
 
+// 15/12/2026: ải khó giảm khoảng 5% (ải 5: 22 → 21 lần bấm đúng)
 const P = [
   { goal: 12, win: 1000, red: 0.3, decoy: 0, missPenalty: 0, flicker: 0 },
   { goal: 15, win: 820, red: 0.3, decoy: 0, missPenalty: 0, flicker: 0 },
   { goal: 18, win: 680, red: 0.25, decoy: 0.15, missPenalty: 1, flicker: 0 },
   { goal: 20, win: 580, red: 0.22, decoy: 0.2, missPenalty: 1, flicker: 0.15 },
-  { goal: 22, win: 470, red: 0.2, decoy: 0.25, missPenalty: 1, flicker: 0.2 },
+  { goal: 21, win: 470, red: 0.2, decoy: 0.25, missPenalty: 1, flicker: 0.2 },
 ];
 
 export default {
