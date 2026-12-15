@@ -113,4 +113,4 @@ Mỗi người chơi xem bảng vàng gọi API 5 giây/lần; trong phòng thì
 - Hình emoji là bộ Apple Color Emoji (tải từ jsDelivr, gói `emoji-datasource-apple`). Bản quyền thuộc Apple.
 - Tranh trong trò Xếp hình lấy từ Pinterest, bản quyền thuộc tác giả gốc (có cả nhân vật Cartoon Network và ảnh UFC).
 
-Chỉ nên dùng cho mục đích chơi vui, phi thương mại giữa bạn bè. Nếu muốn công khai rộng hay kiếm tiền, hãy thay bằng emoji mã nguồn mở (ví dụ Twemoji, Noto) và ảnh bạn có quyền sử dụng.
+Chỉ nên dùng cho mục đích chơi vui, phi thương mại giữa bạn bè. Nếu muốn công khai rộng hay kiếm tiền, hãy thay bằng emoji mã nguồn mở (ví dụ Twemoji, Noto) và ảnh bạn có quyền sử dụng. 
